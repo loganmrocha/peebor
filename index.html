@@ -29,17 +29,23 @@
         In the meantime, enjoy this lovely photo of us on our wedding day!
     </p>
     <p>My goal is to learn web development skills. My rules are as follows:</p>
-    <ul>
+    <ul id="handmade-rules" tabindex="0" role="button"
+        aria-label="Logan's handmade rules. Activate three times to break rule one and enter another dimension.">
         <li>Zero copied lines of code</li>
         <li>Comprehension of what every line of code means</li>
         <li>Focus on accessible design by adhering to the <a href="https://developer.mozilla.org/en-US/">Mozilla
                 Developer Network's documentation</a></li>
     </ul>
+    <p id="handmade-status" class="visually-hidden" aria-live="polite"></p>
     <p id="PC">
         Here are the specs of my <a href="computer/dreampc.html">Dream PC</a>
     </p>
     <p><a href="https://www.youtube.com/watch?v=StWygkPN92E" title="IMO very interesting blend of genre">Check out this
             cool duet my wife showed me of Luke Combs and Ed Sheeran singing Dive!</a></p>
+    <div id="dimension-warp" class="dimension-warp" aria-hidden="true">
+        <span>Breaking rule one&hellip;</span>
+    </div>
+    <script src="easter-egg.js" defer></script>
 </body>
 
 </html>

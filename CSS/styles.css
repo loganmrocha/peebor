@@ -55,3 +55,102 @@ nav{
     max-width: 600px; /* Reduced from 900px so pictures don't feel too enormous */
     margin: 2rem auto; /* Added extra margins for breathing room */
 }
+
+/* --- Easter egg: poke the handmade rules (see easter-egg.js) --- */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #handmade-rules {
+        cursor: pointer;
+    }
+}
+
+#handmade-rules:focus-visible {
+    outline: 3px solid cornflowerblue;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+@keyframes handmade-shudder {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px) rotate(-0.4deg); }
+    40% { transform: translateX(5px) rotate(0.4deg); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+}
+
+@keyframes handmade-flicker {
+    0%, 100% { opacity: 1; }
+    35% { opacity: 0.25; }
+    55% { opacity: 1; }
+    70% { opacity: 0.4; }
+}
+
+@keyframes handmade-page-glitch {
+    0%, 100% { filter: none; transform: translateX(0); }
+    25% { filter: hue-rotate(70deg) saturate(2); transform: translateX(-4px); }
+    50% { filter: hue-rotate(-50deg) invert(0.12); transform: translateX(4px); }
+    75% { filter: hue-rotate(120deg); transform: translateX(-2px); }
+}
+
+#handmade-rules.egg-stage-1 {
+    animation: handmade-shudder 0.45s ease-in-out;
+}
+
+#handmade-rules.egg-stage-1 li:first-child {
+    animation: handmade-flicker 0.45s steps(1) 2;
+}
+
+body.egg-stage-2 {
+    animation: handmade-page-glitch 0.6s steps(2) 2;
+}
+
+.dimension-warp {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 40%, #3b2d8f 0%, #12082e 55%, #000 100%);
+    color: #fff;
+    font-size: clamp(1.25rem, 4vw, 2.5rem);
+    letter-spacing: 0.08em;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+body.egg-warping .dimension-warp {
+    opacity: 1;
+}
+
+body.egg-warping {
+    filter: saturate(1.6) hue-rotate(40deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #handmade-rules.egg-stage-1,
+    #handmade-rules.egg-stage-1 li:first-child,
+    body.egg-stage-2 {
+        animation: none;
+    }
+
+    .dimension-warp {
+        transition: opacity 0.15s linear;
+    }
+
+    body.egg-warping {
+        filter: none;
+    }
+}
